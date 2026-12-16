@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "es-skill-pack",
+  "version": "0.1.0",
+  "description": "Reusable coding-agent skills from ES Consulting, starting with PR comprehension quizzes.",
+  "author": {
+    "name": "Shane Zarechian",
+    "url": "https://github.com/zero-stroke"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pull-request",
+    "comprehension",
+    "quiz",
+    "developer-workflow"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ES Skill Pack",
+        "shortDescription": "Reusable coding-agent skills from ES Consulting",
+        "longDescription": "A reusable plan and PR comprehension gate with all questions on one page, immediate answer feedback, keyword definitions, examples and illustrations, saved concept credit, flashcards, alternate retries, and separate practice retakes. Runs locally with Python 3.",
+        "developerName": "ES Consulting",
+        "category": "Productivity",
+        "capabilities": [
+          "Instructions"
+        ],
+        "defaultPrompt": [
+          "Use the PR comprehension quiz for this pull request.",
+          "Quiz me on this technical plan before implementation."
+        ],
+        "brandColor": "#235BB4"
+      }
+    }
+  }
+}

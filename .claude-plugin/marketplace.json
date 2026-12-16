@@ -1,0 +1,13 @@
+{
+  "name": "es-skill-pack-marketplace",
+  "owner": {
+    "name": "ES Consulting"
+  },
+  "plugins": [
+    {
+      "name": "es-skill-pack",
+      "description": "Local browser comprehension quizzes for plans and pull requests.",
+      "source": "./"
+    }
+  ]
+}

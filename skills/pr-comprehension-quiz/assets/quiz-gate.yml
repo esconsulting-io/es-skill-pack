@@ -1,0 +1,57 @@
+name: Quiz gate
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+  status:
+
+permissions:
+  contents: read
+  statuses: read
+  pull-requests: write
+
+concurrency:
+  group: quiz-gate-${{ github.event_name == 'status' && github.event.context || format('quiz-passed/pr-{0}', github.event.pull_request.number) }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.event_name != 'status' || startsWith(github.event.context, 'quiz-passed/pr-')
+    runs-on: ubuntu-latest
+    steps:
+      # Runs trusted base-branch code only; never check out or execute the PR branch.
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const number = context.payload.pull_request?.number
+              ?? Number(context.payload.context.slice('quiz-passed/pr-'.length));
+            if (!Number.isSafeInteger(number) || number < 1) {
+              core.setFailed('Invalid quiz PR number.');
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (pr.state !== 'open') return;
+            const marker = 'quiz-passed/pr-' + number;
+            let latest;
+            for await (const page of github.paginate.iterator(
+              github.rest.repos.listCommitStatusesForRef,
+              { owner, repo, ref: pr.head.sha, per_page: 100 }
+            )) {
+              latest = page.data.find(status => status.context === marker);
+              if (latest) break;
+            }
+            if (latest?.state === 'success') {
+              core.info('Verified quiz pass for the current PR commit.');
+              return;
+            }
+            // Re-read before changing draft state in case the PR moved during this run.
+            const { data: current } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (current.state !== 'open' || current.head.sha !== pr.head.sha) return;
+            if (!current.draft) {
+              await github.graphql(
+                'mutation($id: ID!) { convertPullRequestToDraft(input: {pullRequestId: $id}) { pullRequest { isDraft } } }',
+                { id: current.node_id }
+              );
+            }
+            core.setFailed('Quiz pass missing for this commit. Complete or revalidate the quiz before marking ready.');
