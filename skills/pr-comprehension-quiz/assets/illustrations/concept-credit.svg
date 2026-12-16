@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="230" viewBox="0 0 640 230">
+  <rect width="640" height="230" rx="12" fill="#f7faff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    <rect x="18" y="84" width="172" height="64" rx="10" fill="#fff" stroke="#b7c9e7"/>
+    <text x="104" y="122" fill="#183152">Choose answer</text>
+    <path d="M190 116h38V52h44m-44 64v64h44" fill="none" stroke="#6889b9" stroke-width="2"/>
+    <rect x="272" y="20" width="350" height="64" rx="10" fill="#eaf7ef" stroke="#badfc9"/>
+    <text x="447" y="58" fill="#137348">Correct → save concept credit</text>
+    <rect x="272" y="148" width="350" height="64" rx="10" fill="#fff5e8" stroke="#edcba0"/>
+    <text x="447" y="175" fill="#815416">Missed → review flashcard</text>
+    <text x="447" y="198" fill="#815416">then try a fresh question</text>
+  </g>
+</svg>

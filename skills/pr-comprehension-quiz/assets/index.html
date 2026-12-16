@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PR readiness quiz</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f4f6fa;
+        color: #172033;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; }
+      main { width: min(760px, calc(100% - 32px)); margin: 48px auto 72px; }
+      .eyebrow { color: #495a77; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 10px 0 8px; font-size: clamp(29px, 5vw, 42px); line-height: 1.1; letter-spacing: -.035em; }
+      .intro { margin: 0 0 22px; color: #52627e; line-height: 1.55; }
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 28px; }
+      .toolbar a { color: #2854a8; font-weight: 650; text-decoration: none; }
+      .toolbar a:hover { text-decoration: underline; }
+      .progress-wrap { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 650; color: #445673; }
+      progress { width: 118px; height: 9px; accent-color: #2d66c3; }
+      .panel { background: white; border: 1px solid #dce3ee; border-radius: 20px; box-shadow: 0 12px 40px #1c33510a; padding: clamp(20px, 5vw, 34px); margin-bottom: 20px; }
+      .panel h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.02em; }
+      .panel > p { color: #53627b; line-height: 1.5; }
+      fieldset { border: 0; padding: 0 0 26px; margin: 0 0 26px; border-bottom: 1px solid #e6ebf2; }
+      .question:last-child fieldset { border-bottom: 0; margin-bottom: 6px; }
+      legend { width: 100%; padding: 0 0 13px; font-size: 17px; font-weight: 730; line-height: 1.4; }
+      .number { display: inline-flex; align-items: center; justify-content: center; width: 29px; height: 29px; margin-right: 9px; border-radius: 9px; color: #244d91; background: #eaf1ff; font-size: 13px; vertical-align: 1px; }
+      .choice { display: flex; align-items: flex-start; gap: 12px; min-height: 50px; padding: 13px 15px; margin: 8px 0; border: 1px solid #dce3ee; border-radius: 12px; cursor: pointer; line-height: 1.4; transition: border-color .12s, background .12s; }
+      .choice:hover { border-color: #8aa9dc; background: #f9fbff; }
+      .choice:has(input:checked) { border-color: #376cc1; background: #eff5ff; box-shadow: inset 0 0 0 1px #376cc1; }
+      .choice:has(input:focus-visible) { outline: 3px solid #83aaf0; outline-offset: 2px; }
+      .choice input { margin: 2px 0 0; accent-color: #2860b8; flex: none; }
+      button, .button { display: inline-block; border: 0; border-radius: 11px; background: #235bb4; color: white; padding: 13px 19px; font: inherit; font-weight: 720; cursor: pointer; text-decoration: none; }
+      button:hover, .button:hover { background: #194994; }
+      button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #83aaf0; outline-offset: 3px; }
+      button:disabled { opacity: .55; cursor: default; }
+      .term-button, .term-button:hover { display: inline; width: auto; padding: 0; border-radius: 2px; background: #eaf1ff; color: #244d91; font: inherit; text-align: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+      .inline-code { padding: .1em .3em; border-radius: 4px; background: #d9f1e8; color: #24344e; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .definition { position: fixed; z-index: 2; width: min(260px, calc(100vw - 32px)); padding: 12px 14px; background: #183152; color: white; border-radius: 10px; box-shadow: 0 6px 24px #18315230; font-size: 14px; font-weight: 400; line-height: 1.5; }
+      .aid { margin: 14px 0; padding: 16px; border: 1px solid #dce3ee; border-radius: 12px; background: #f7faff; }
+      .aid h3 { margin: 0 0 8px; color: #445673; font-size: 13px; }
+      .aid p { margin: 0; padding: 0; line-height: 1.6; }
+      .aid img { display: block; max-width: 100%; max-height: 320px; margin: 0 auto; }
+      .aid figcaption { margin-top: 10px; color: #53627b; font-size: 13px; line-height: 1.5; }
+      .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
+      .steps li { display: flex; align-items: center; gap: 8px; }
+      .step { padding: 10px 12px; border: 1px solid #b7c9e7; border-radius: 8px; background: white; }
+      .feedback { margin: 16px 0 0; padding: 16px; border-radius: 12px; background: #eaf7ef; border: 1px solid #badfc9; line-height: 1.6; }
+      .feedback.incorrect { background: #fff5e8; border-color: #edcba0; }
+      .feedback p { margin: 8px 0 0; }
+      .feedback:focus { outline: 3px solid #83aaf0; outline-offset: 3px; }
+      #round-actions { margin-top: 20px; }
+      .error { margin: 0 0 15px; color: #a32f2f; font-weight: 650; }
+      .result-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 15px; background: #e3f6ec; color: #137348; font-size: 26px; font-weight: 800; }
+      details { border: 1px solid #dce3ee; border-radius: 12px; background: #fafcff; }
+      summary { cursor: pointer; padding: 16px; font-weight: 700; }
+      details p { margin: 0; padding: 0 16px 17px; color: #42536f; line-height: 1.5; }
+      .hint { margin: 22px 0 0; color: #748198; font-size: 13px; line-height: 1.4; }
+      [hidden] { display: none !important; }
+      @media (max-width: 520px) { main { margin-top: 28px; } .toolbar { align-items: flex-start; } button, .button { width: 100%; box-sizing: border-box; text-align: center; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">Comprehension check</div>
+      <h1 id="page-title">Comprehension quiz</h1>
+      <p class="intro" id="description">Loading the quiz…</p>
+      <div class="toolbar">
+        <div class="progress-wrap">
+          <progress id="progress" max="1" value="0"></progress>
+          <span id="progress-label">Loading progress…</span>
+        </div>
+        <a id="reference-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+        <a id="saved-result-link" href="/" hidden>View saved pass</a>
+      </div>
+      <p class="intro" id="practice-notice" hidden>Practice mode: your official passing result stays saved. Every attempt repeats all concepts.</p>
+      <div id="load-error" hidden>
+        <p id="load-message" class="error" role="alert"></p>
+        <button id="load-retry" type="button">Retry loading quiz</button>
+      </div>
+
+      <section class="panel" id="quiz-panel" aria-labelledby="quiz-title" hidden>
+        <h2 id="quiz-title" tabindex="-1">Choose one answer for each question</h2>
+        <p id="quiz-instructions">Choose an answer to get feedback immediately. Highlighted terms have definitions. If you miss a question, review its flashcard and try a fresh question.</p>
+        <div id="questions"></div>
+        <div id="round-actions" hidden>
+          <p id="round-summary" role="status"></p>
+          <button id="retry-button" type="button">Retry missed questions</button>
+          <p id="round-error" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="panel" id="complete-panel" aria-labelledby="complete-title" hidden>
+        <div class="result-icon" aria-hidden="true">✓</div>
+        <h2 id="complete-title" tabindex="-1">Quiz complete</h2>
+        <p id="complete-message">All required concepts are correct. Your result is saved locally.</p>
+        <p id="github-gate" role="status" hidden></p>
+        <a class="button" href="/practice">Take again for practice</a>
+      </section>
+      <p class="hint">This page stores only quiz progress on this computer.</p>
+    </main>
+    <script>
+      const quizPanel = document.querySelector('#quiz-panel');
+      const completePanel = document.querySelector('#complete-panel');
+      const questions = document.querySelector('#questions');
+      const roundActions = document.querySelector('#round-actions');
+      const isPractice = location.pathname === '/practice';
+      let glossary = [];
+      let definitionId = 0;
+      let gateTimer;
+
+      async function showGithubGate(gate) {
+        clearTimeout(gateTimer);
+        const message = document.querySelector('#github-gate');
+        message.hidden = !gate || gate.state === 'disabled';
+        if (message.hidden) return;
+        message.className = gate.state === 'error' ? 'error' : '';
+        message.textContent = gate.state === 'passed' ? 'Quiz pass recorded for this PR.'
+          : gate.state === 'error' ? 'Your quiz pass is saved. ' + gate.message
+          : 'Recording your quiz pass for this PR…';
+        if (gate.state === 'publishing' || gate.state === 'waiting') {
+          gateTimer = setTimeout(async () => {
+            try {
+              const response = await fetch('/status');
+              if (!response.ok) throw new Error('Could not verify GitHub recording.');
+              showGithubGate((await response.json()).githubGate);
+            } catch (error) {
+              showGithubGate({ state: 'error', message: 'Could not verify GitHub recording. Refresh the page to retry.' });
+            }
+          }, 1000);
+        }
+      }
+
+      function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      /** Create a definition that can be hovered, focused, tapped, or dismissed. */
+      function termElement(term, definition) {
+        const wrapper = makeElement('span');
+        const button = makeElement('button', 'term-button', term);
+        const tooltip = makeElement('span', 'definition', definition);
+        button.type = 'button';
+        tooltip.id = 'definition-' + ++definitionId;
+        tooltip.role = 'tooltip';
+        tooltip.hidden = true;
+        button.setAttribute('aria-describedby', tooltip.id);
+        button.setAttribute('aria-expanded', 'false');
+        function show() {
+          tooltip.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+          const anchor = button.getBoundingClientRect();
+          tooltip.style.left = Math.max(16, Math.min(anchor.left, innerWidth - tooltip.offsetWidth - 16)) + 'px';
+          tooltip.style.top = (anchor.bottom + tooltip.offsetHeight + 24 <= innerHeight
+            ? anchor.bottom + 8 : Math.max(16, anchor.top - tooltip.offsetHeight - 8)) + 'px';
+        }
+        function hide() {
+          tooltip.hidden = true;
+          button.setAttribute('aria-expanded', 'false');
+        }
+        wrapper.addEventListener('mouseenter', show);
+        wrapper.addEventListener('mouseleave', () => {
+          if (document.activeElement !== button) hide();
+        });
+        button.addEventListener('focus', show);
+        button.addEventListener('blur', hide);
+        button.addEventListener('click', show);
+        button.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') { hide(); event.stopPropagation(); }
+        });
+        wrapper.append(button, tooltip);
+        return wrapper;
+      }
+
+      /** Render single-backtick code and prose as DOM nodes, never authored HTML. */
+      function appendText(element, text, { definitions = true } = {}) {
+        const terms = glossary.filter((item) => definitions && item.term && item.definition)
+          .sort((a, b) => b.term.length - a.term.length);
+        const escape = (value) => value.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+        const pattern = terms.length ? new RegExp('(?<![\\p{L}\\p{N}_])(' + terms.map((item) => escape(item.term)).join('|')
+          + ')(?![\\p{L}\\p{N}_])', 'giu') : null;
+        for (const [index, part] of text.split(/(?<!`)(`[^`\r\n]+`)(?!`)/g).entries()) {
+          if (index % 2) {
+            element.append(makeElement('code', 'inline-code', part.slice(1, -1)));
+            continue;
+          }
+          if (!pattern) { element.append(document.createTextNode(part)); continue; }
+          let previous = 0;
+          for (const match of part.matchAll(pattern)) {
+            element.append(document.createTextNode(part.slice(previous, match.index)));
+            const entry = terms.find((item) => item.term.toLowerCase() === match[0].toLowerCase());
+            element.append(termElement(match[0], entry.definition));
+            previous = match.index + match[0].length;
+          }
+          element.append(document.createTextNode(part.slice(previous)));
+        }
+      }
+
+      function textElement(tag, className, text, options) {
+        const element = makeElement(tag, className);
+        appendText(element, text, options);
+        return element;
+      }
+
+      /** Render plain-text examples, ordered flow diagrams, or task-local images. */
+      function appendAids(container, aids = []) {
+        for (const aid of aids) {
+          const figure = makeElement('figure', 'aid');
+          if (aid.title) figure.append(textElement('h3', '', aid.title));
+          if (aid.type === 'example') {
+            figure.append(textElement('p', '', aid.text));
+          } else if (aid.type === 'steps') {
+            const steps = makeElement('ol', 'steps');
+            aid.steps.forEach((step, index) => {
+              const item = makeElement('li');
+              if (index) {
+                const arrow = makeElement('span', '', '→');
+                arrow.setAttribute('aria-hidden', 'true');
+                item.append(arrow);
+              }
+              item.append(textElement('span', 'step', step));
+              steps.append(item);
+            });
+            figure.append(steps);
+          } else if (aid.type === 'image') {
+            const url = new URL(aid.src, location.origin);
+            if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) {
+              throw new Error('Illustrations must use this quiz’s assets/ folder.');
+            }
+            const image = makeElement('img');
+            image.src = url.href;
+            image.alt = aid.alt;
+            image.addEventListener('error', () => {
+              figure.append(makeElement('p', 'error', 'This illustration could not load: ' + aid.alt));
+            }, { once: true });
+            const link = makeElement('a');
+            link.href = url.href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.setAttribute('aria-label', 'Open full-size illustration: ' + aid.alt);
+            link.append(image, makeElement('span', '', 'Open full-size illustration ↗'));
+            figure.append(link);
+          } else {
+            throw new Error('Unknown visual aid type: ' + aid.type);
+          }
+          if (aid.caption) figure.append(textElement('figcaption', '', aid.caption));
+          container.append(figure);
+        }
+      }
+
+      function updateProgress(state) {
+        const progress = document.querySelector('#progress');
+        progress.max = state.total;
+        progress.value = state.passed;
+        document.querySelector('#progress-label').textContent = isPractice
+          ? 'Practice: ' + state.passed + ' of ' + state.total + ' correct'
+          : state.passed + ' of ' + state.total + ' concepts complete';
+      }
+
+      function renderComplete(state, keepFeedback = false) {
+        updateProgress(state);
+        document.querySelector('#complete-title').textContent = isPractice ? 'Practice complete' : 'Quiz complete';
+        document.querySelector('#complete-message').textContent = isPractice
+          ? 'All practice answers are correct. Your official passing result stays saved.'
+          : 'All required concepts are correct. Your result is saved locally.';
+        quizPanel.hidden = !keepFeedback;
+        completePanel.hidden = false;
+        if (!isPractice) showGithubGate(state.githubGate);
+      }
+
+      function renderFeedback(container, feedback) {
+        container.className = 'feedback' + (feedback.correct ? '' : ' incorrect');
+        container.append(makeElement('strong', '', feedback.correct ? '✓ Correct' : '✕ Incorrect'));
+        if (!feedback.correct) container.append(textElement('p', '', 'Correct answer: ' + feedback.correctChoice, { definitions: false }));
+        container.append(textElement('p', '', feedback.explanation));
+        if (feedback.flashcard) {
+          const card = feedback.flashcard;
+          const details = makeElement('details');
+          details.open = true;
+          details.append(textElement('summary', '', card.front), textElement('p', '', card.back));
+          appendAids(details, card.aids);
+          container.append(details);
+        }
+        container.hidden = false;
+        container.focus();
+      }
+
+      function renderQuestions(state) {
+        updateProgress(state);
+        questions.replaceChildren();
+        roundActions.hidden = true;
+        completePanel.hidden = true;
+        quizPanel.hidden = false;
+        const heading = document.querySelector('#quiz-title');
+        heading.textContent = isPractice ? 'Practice all concepts'
+          : state.attempts ? 'Check the remaining concepts' : 'Choose one answer for each question';
+        let answered = 0;
+        let practiceCorrect = 0;
+        // One request at a time keeps progress responses in their submission order.
+        let checking = false;
+        state.questions.forEach((question, index) => {
+          const form = makeElement('form', 'question');
+          const fieldset = makeElement('fieldset');
+          const legend = makeElement('legend');
+          legend.append(makeElement('span', 'number', String(index + 1)));
+          appendText(legend, question.prompt);
+          fieldset.append(legend);
+          appendAids(fieldset, question.aids);
+          question.choices.forEach((choice, choiceIndex) => {
+            const label = makeElement('label', 'choice');
+            const input = makeElement('input');
+            input.type = 'radio';
+            input.name = 'answer';
+            input.value = String(choiceIndex);
+            input.required = true;
+            label.append(input, textElement('span', '', choice, { definitions: false }));
+            fieldset.append(label);
+          });
+          const error = makeElement('p', 'error');
+          error.setAttribute('role', 'alert');
+          const status = makeElement('p', '', 'Checking your answer…');
+          status.setAttribute('role', 'status');
+          status.hidden = true;
+          const feedback = makeElement('div', 'feedback');
+          feedback.tabIndex = -1;
+          feedback.hidden = true;
+          fieldset.append(error, status, feedback);
+          form.append(fieldset);
+          questions.append(form);
+          form.addEventListener('submit', (event) => event.preventDefault());
+          form.addEventListener('change', async (event) => {
+            event.preventDefault();
+            if (!event.target.matches('input[type="radio"]') || !event.target.checked
+                || checking || form.dataset.answered) return;
+            error.textContent = '';
+            checking = true;
+            status.hidden = false;
+            form.setAttribute('aria-busy', 'true');
+            const answer = Number(event.target.value);
+            // Serialize selections without disabling definitions or flashcard controls.
+            const inputs = [...questions.querySelectorAll('input[type="radio"]')];
+            inputs.forEach((input) => { input.disabled = true; });
+            try {
+              const response = await fetch(isPractice ? '/practice-submit' : '/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ questionId: question.id, revision: question.revision, answer }),
+              });
+              const result = await response.json();
+              if (!response.ok) throw new Error(result.error || 'Could not check this answer.');
+              form.dataset.answered = 'true';
+              answered += 1;
+              if (result.feedback.correct) practiceCorrect += 1;
+              const progress = isPractice
+                ? { passed: practiceCorrect, total: state.total, completed: practiceCorrect === state.total }
+                : result.progress;
+              updateProgress(progress);
+              renderFeedback(feedback, result.feedback);
+              if (answered === state.questions.length) {
+                if (progress.completed) renderComplete(progress, true);
+                else {
+                  document.querySelector('#round-summary').textContent = isPractice
+                    ? practiceCorrect + ' of ' + state.total + ' correct. Review the flashcards, then repeat all questions.'
+                    : 'Review the flashcards above, then try fresh questions for the missed concepts.';
+                  roundActions.hidden = false;
+                }
+              }
+            } catch (failure) {
+              error.textContent = failure.message;
+              if (!form.dataset.answered) {
+                form.querySelectorAll('input[type="radio"]').forEach((input) => { input.checked = false; });
+              }
+            } finally {
+              checking = false;
+              status.hidden = true;
+              form.setAttribute('aria-busy', 'false');
+              inputs.forEach((input) => { input.disabled = Boolean(input.closest('form').dataset.answered); });
+            }
+          });
+        });
+        heading.focus();
+      }
+
+      async function loadQuestions() {
+        let response;
+        try {
+          response = await fetch(isPractice ? '/practice-quiz' : '/quiz', { signal: AbortSignal.timeout(10000) });
+        } catch (error) {
+          throw new Error('The quiz server did not respond. Restart this quiz from its saved quiz.json, then retry. Your saved progress is preserved.');
+        }
+        const state = await response.json();
+        if (!response.ok) throw new Error(state.error || 'Could not load the quiz.');
+        if (!Array.isArray(state.glossary) || !Array.isArray(state.questions)
+            || state.questions.some(question => !Number.isInteger(question.revision))) {
+          throw new Error('The quiz page and server versions do not match. Restart this quiz from its saved quiz.json; your saved progress is preserved.');
+        }
+        glossary = state.glossary;
+        const title = document.querySelector('#page-title');
+        title.replaceChildren();
+        appendText(title, state.title, { definitions: false });
+        const description = document.querySelector('#description');
+        description.replaceChildren();
+        appendText(description, state.description);
+        const referenceLink = document.querySelector('#reference-link');
+        if (state.referenceUrl) {
+          const url = new URL(state.referenceUrl, location.origin);
+          if (!['http:', 'https:'].includes(url.protocol)) throw new Error('The reference must be an HTTP or HTTPS link.');
+          referenceLink.href = url.href;
+          referenceLink.replaceChildren();
+          appendText(referenceLink, (state.referenceLabel || 'Open reference') + ' ↗', { definitions: false });
+          referenceLink.hidden = false;
+        }
+        if (state.completed) renderComplete(state);
+        else renderQuestions(state);
+        document.querySelector('#load-error').hidden = true;
+      }
+
+      function showLoadError(error) {
+        document.querySelector('#progress-label').textContent = 'Quiz could not load';
+        document.querySelector('#load-message').textContent = error.message;
+        document.querySelector('#load-error').hidden = false;
+      }
+
+      document.querySelector('#retry-button').textContent = isPractice ? 'Try practice again' : 'Retry missed questions';
+      for (const selector of ['#load-retry', '#retry-button']) {
+        document.querySelector(selector).addEventListener('click', async (event) => {
+          event.target.disabled = true;
+          try { await loadQuestions(); }
+          catch (error) { showLoadError(error); }
+          finally { event.target.disabled = false; }
+        });
+      }
+      document.querySelector('#practice-notice').hidden = !isPractice;
+      document.querySelector('#saved-result-link').hidden = !isPractice;
+      if (isPractice) {
+        document.querySelector('#quiz-instructions').textContent = 'Choose an answer to get immediate feedback and a separate practice score. Review any missed concepts, then repeat all questions.';
+      }
+      loadQuestions().catch(showLoadError);
+    </script>
+  </body>
+</html>

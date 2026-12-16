@@ -1,0 +1,19 @@
+{
+  "name": "es-skill-pack",
+  "version": "0.1.0",
+  "description": "Reusable coding-agent skills from ES Consulting, starting with PR comprehension quizzes.",
+  "author": {
+    "name": "Shane Zarechian"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ES Skill Pack",
+    "shortDescription": "Reusable coding-agent skills from ES Consulting",
+    "developerName": "ES Consulting",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ]
+  }
+}

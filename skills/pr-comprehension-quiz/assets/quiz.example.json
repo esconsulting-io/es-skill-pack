@@ -1,0 +1,121 @@
+{
+  "id": "replace-with-task-and-stage",
+  "title": "How the comprehension quiz works",
+  "description": "Try the learning tools: choose answers for immediate feedback, explore highlighted terms, and review examples.",
+  "glossary": [
+    {
+      "term": "concept credit",
+      "definition": "Saved evidence that you answered a particular concept correctly. An unchanged concept does not need to be answered again."
+    },
+    {
+      "term": "fresh question",
+      "definition": "An alternate question about the same concept, used to check understanding after a missed answer."
+    },
+    {
+      "term": "source of truth",
+      "definition": "The authoritative record used to decide whether something is complete. Here, it is the quiz server’s saved official result."
+    }
+  ],
+  "questions": [
+    {
+      "id": "behavior",
+      "flashcard": {
+        "front": "What happens to concept credit after a missed answer?",
+        "back": "Correct concepts stay saved. Only the missed concept needs a fresh question.",
+        "aids": [
+          {
+            "type": "image",
+            "title": "Two paths after choosing an answer",
+            "src": "assets/concept-credit.svg",
+            "alt": "A correct answer saves concept credit. A missed answer leads to a flashcard and a fresh question.",
+            "caption": "Learning from a missed answer does not erase earlier correct answers."
+          }
+        ]
+      },
+      "variants": [
+        {
+          "prompt": "You pass two concepts and miss a third. What happens to your concept credit?",
+          "choices": ["The two correct concepts stay saved; retry only the missed concept.", "All three concepts lose their credit.", "The missed concept receives credit because you read its explanation."],
+          "answer": 0,
+          "explanation": "Credit is saved per correct concept. Seeing feedback helps you learn, but the missed concept still requires a correct answer.",
+          "aids": [
+            {
+              "type": "example",
+              "title": "Example",
+              "text": "Maya answers behavior and reasoning correctly, but misses verification. Her next official round contains only verification."
+            }
+          ]
+        },
+        {
+          "prompt": "Maya reloads after correctly answering behavior. Which concept credit should survive?",
+          "choices": ["No credit survives a reload.", "Her behavior credit stays saved.", "Reloading credits every concept."],
+          "answer": 1,
+          "explanation": "Official credit is persisted by the server, so reloading preserves unchanged concepts that were already answered correctly."
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "flashcard": {
+        "front": "Why use a fresh question after feedback?",
+        "back": "A fresh question checks the same concept in a different situation, so a correct retry demonstrates understanding.",
+        "aids": [
+          {
+            "type": "steps",
+            "title": "Learning loop",
+            "steps": ["Miss a concept", "Read the explanation", "Apply it to a fresh question"]
+          }
+        ]
+      },
+      "variants": [
+        {
+          "prompt": "Why does a missed concept get a fresh question?",
+          "choices": ["To change the topic entirely.", "To check understanding of the same concept in a different situation.", "To guarantee a correct answer without thinking."],
+          "answer": 1,
+          "explanation": "Immediate feedback explains the mistake. A different question then asks you to apply that explanation.",
+          "aids": [
+            {
+              "type": "steps",
+              "title": "From feedback to understanding",
+              "steps": ["Choose an answer", "Learn from feedback", "Apply the concept"]
+            }
+          ]
+        },
+        {
+          "prompt": "Which retry best checks whether someone understood the explanation?",
+          "choices": ["A different scenario about the same concept.", "The identical question with shuffled answer positions.", "A question about an unrelated feature."],
+          "answer": 0,
+          "explanation": "A materially different scenario checks comprehension rather than memorizing the displayed correct answer."
+        }
+      ]
+    },
+    {
+      "id": "risk_and_verification",
+      "flashcard": {
+        "front": "What is the source of truth for an official pass?",
+        "back": "The server’s saved official result must show every required concept passed. A practice score does not change it.",
+        "aids": [
+          {
+            "type": "example",
+            "title": "Practice example",
+            "text": "After an official 3/3 pass, Maya scores 1/3 in practice. Her official result remains 3/3."
+          }
+        ]
+      },
+      "variants": [
+        {
+          "prompt": "What is the source of truth when deciding whether the official quiz passed?",
+          "choices": ["Opening the quiz page.", "Any score shown in practice mode.", "The server’s saved result with every required concept passed."],
+          "answer": 2,
+          "explanation": "Only the official server result establishes completion. Page visits and temporary practice scores cannot award official credit."
+        },
+        {
+          "prompt": "Someone passes officially, then misses every practice answer. What changes in the source of truth?",
+          "choices": ["Nothing: the official pass remains saved.", "The official pass is revoked.", "The practice attempt replaces the official result."],
+          "answer": 0,
+          "explanation": "Practice is a temporary, separate learning score. It never rewrites the saved official pass."
+        }
+      ]
+    }
+  ]
+}

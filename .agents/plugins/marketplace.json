@@ -1,0 +1,20 @@
+{
+  "name": "es-skill-pack-marketplace",
+  "interface": {
+    "displayName": "ES Skill Pack"
+  },
+  "plugins": [
+    {
+      "name": "es-skill-pack",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
